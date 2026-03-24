@@ -9,7 +9,7 @@ export function Conversational() {
         <img 
           src="/src/assets/logo.png" 
           alt="Learn to Drive with Gene" 
-          className="h-20 md:h-24 w-auto object-contain"
+          className="h-40 md:h-48 w-auto object-contain"
         />
       </div>
       <div className="container mx-auto px-6 max-w-6xl py-20">
