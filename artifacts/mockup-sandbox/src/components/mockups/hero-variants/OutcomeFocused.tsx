@@ -5,6 +5,13 @@ import { Button } from "@/components/ui/button";
 export function OutcomeFocused() {
   return (
     <div className="min-h-screen bg-[#1B365D] font-sans text-white flex items-center relative overflow-hidden">
+      <div className="absolute top-6 left-6 z-50">
+        <img 
+          src="/src/assets/logo.png" 
+          alt="Learn to Drive with Gene" 
+          className="h-12 md:h-16 w-auto object-contain brightness-0 invert"
+        />
+      </div>
       {/* Decorative background lines */}
       <div className="absolute inset-0 opacity-10 pointer-events-none">
          <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">

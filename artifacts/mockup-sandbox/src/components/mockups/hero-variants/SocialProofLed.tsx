@@ -4,7 +4,14 @@ import { Button } from "@/components/ui/button";
 // Hypothesis: Trust is the #1 currency. Let's lead entirely with social proof, ratings, and outcomes rather than generic marketing copy.
 export function SocialProofLed() {
   return (
-    <div className="min-h-screen bg-white font-sans text-[#1B365D] flex flex-col justify-center">
+    <div className="min-h-screen bg-white font-sans text-[#1B365D] flex flex-col justify-center relative">
+      <div className="absolute top-6 left-6 z-50">
+        <img 
+          src="/src/assets/logo.png" 
+          alt="Learn to Drive with Gene" 
+          className="h-12 md:h-16 w-auto object-contain"
+        />
+      </div>
       <div className="container mx-auto px-6 max-w-5xl py-12">
         <div className="text-center space-y-6 mb-16">
           <div className="flex items-center justify-center gap-2 mb-4">

@@ -7,7 +7,14 @@ export function ProgressiveDisclosure() {
   const [step, setStep] = useState(1);
 
   return (
-    <div className="min-h-screen bg-[#F0F2F5] font-sans flex items-center justify-center p-6">
+    <div className="min-h-screen bg-[#F0F2F5] font-sans flex items-center justify-center p-6 relative">
+      <div className="absolute top-6 left-6 z-50">
+        <img 
+          src="/src/assets/logo.png" 
+          alt="Learn to Drive with Gene" 
+          className="h-12 md:h-16 w-auto object-contain"
+        />
+      </div>
       <div className="bg-white w-full max-w-4xl rounded-3xl shadow-xl overflow-hidden flex flex-col md:flex-row min-h-[500px]">
         
         {/* Left: Branding & Value Prop */}
