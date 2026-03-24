@@ -1,21 +1,27 @@
 import { Button } from "@/components/ui/button";
+import { Star } from "lucide-react";
 
 export function Header() {
   return (
-    <header className="w-full bg-white py-4 shadow-sm z-50 relative">
-      <div className="container mx-auto px-4 md:px-8 max-w-5xl flex items-center justify-between">
+    <header className="w-full bg-[#f4f6f8] py-4 z-50 relative">
+      <div className="container mx-auto px-4 md:px-8 max-w-6xl flex items-center justify-between">
         <a href="/" className="flex items-center gap-2">
           <img 
             src="/src/assets/logo.png" 
             alt="Learn to Drive with Gene" 
-            className="h-12 md:h-16 w-auto object-contain"
+            className="h-14 md:h-16 w-auto object-contain"
           />
         </a>
 
-        <div className="hidden md:flex items-center">
-          <Button className="rounded-full bg-primary hover:bg-primary/90 text-white px-8 py-5 text-sm font-bold shadow-md transition-all" asChild>
-            <a href="#form">START NOW</a>
-          </Button>
+        <div className="hidden md:flex items-center gap-4">
+          <div className="flex gap-1 text-[#FFC107]">
+            <Star className="w-5 h-5 fill-current" />
+            <Star className="w-5 h-5 fill-current" />
+            <Star className="w-5 h-5 fill-current" />
+            <Star className="w-5 h-5 fill-current" />
+            <Star className="w-5 h-5 fill-current" />
+          </div>
+          <span className="text-sm font-bold text-secondary">5.0 Google Rating</span>
         </div>
 
         {/* Mobile menu button */}
