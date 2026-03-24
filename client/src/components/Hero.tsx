@@ -1,97 +1,82 @@
-import { HeartHandshake } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 export function Hero() {
   return (
-    <section className="relative w-full bg-[#f4f6f8] font-sans text-secondary pb-12 pt-8 overflow-hidden">
-      <div className="container mx-auto px-4 md:px-8 max-w-[1000px] flex flex-col md:flex-row gap-10 items-start">
+    <section className="relative w-full bg-[#f4f6f8] font-sans text-secondary pb-8 pt-6 overflow-hidden">
+      <div className="container mx-auto px-4 md:px-8 max-w-6xl flex-1 flex flex-col gap-8 md:gap-10">
         
-        {/* Left Side: Copy and Form */}
-        <div className="w-full md:w-[60%] flex flex-col gap-8">
+        {/* Top Section: Headline (Left) - Photo (Middle) - Subtext (Right) */}
+        <div className="flex flex-col md:flex-row items-center gap-6 md:gap-8 justify-between w-full">
           
-          {/* Copy Section */}
-          <div className="max-w-xl">
-            <h1 className="text-3xl md:text-4xl lg:text-[42px] font-bold leading-[1.1] mb-3 text-secondary tracking-tight">
-              Nervous about driving? <br className="hidden sm:block" />
+          {/* Left Text: Nervous section */}
+          <div className="flex-1 md:text-right text-center">
+            <h1 className="text-3xl md:text-[34px] lg:text-[40px] font-bold leading-[1.1] text-secondary tracking-tight">
+              Nervous about driving? <br className="hidden md:block"/>
               <span className="text-primary">Let's change that together.</span>
             </h1>
-            
-            <p className="text-[15px] text-secondary/80 font-medium leading-relaxed">
+          </div>
+          
+          {/* Middle: Photo */}
+          <div className="relative w-36 h-36 md:w-44 md:h-44 shrink-0 z-10 mx-auto">
+             <div className="absolute inset-0 bg-primary rounded-[16px] transform rotate-3 opacity-10"></div>
+             <img 
+               src="/src/assets/gene-hero.jpg" 
+               alt="Gene teaching a student" 
+               className="relative rounded-[16px] w-full h-full object-cover shadow-sm object-top border-[3px] border-white"
+             />
+          </div>
+
+          {/* Right Text: Toronto section */}
+          <div className="flex-1 md:text-left text-center">
+            <p className="text-[15px] md:text-[16px] text-secondary/80 font-medium leading-relaxed max-w-sm mx-auto md:mx-0">
               Patient, supportive guidance tailored to you. Learn at your own pace and pass your road test with confidence in Toronto.
             </p>
           </div>
+          
+        </div>
 
-          {/* Form */}
-          <div className="bg-white p-5 md:p-6 rounded-[16px] shadow-lg border border-border/50 relative z-10 w-full">
-            <div className="absolute -top-4 -left-4 w-16 h-16 bg-primary/10 rounded-full blur-xl -z-10"></div>
-            <h3 className="text-lg font-bold text-secondary mb-1">Start your registration</h3>
-            <p className="text-secondary/60 mb-5 text-xs">Spots are limited – book today.</p>
-            
-            <form className="flex flex-col gap-4">
-              
-              <div className="flex flex-col sm:flex-row gap-5">
-                {/* Left side of form: Inputs */}
-                <div className="w-full sm:w-1/2 space-y-3">
-                  <Input placeholder="Your Name" className="h-11 bg-muted/50 border-transparent text-sm text-secondary" />
-                  <Input placeholder="Phone Number" type="tel" className="h-11 bg-muted/50 border-transparent text-sm text-secondary" />
-                  <Input placeholder="Email Address" type="email" className="h-11 bg-muted/50 border-transparent text-sm text-secondary" />
-                </div>
-                
-                {/* Right side of form: Packages */}
-                <div className="w-full sm:w-1/2 flex flex-col">
-                  <p className="font-semibold text-xs mb-2 text-secondary">Select your package:</p>
-                  <RadioGroup defaultValue="A" className="flex flex-col gap-3 flex-1">
-                    <div className="relative flex-1">
+        {/* Bottom Section: Full Width Horizontal Form */}
+        <div className="bg-white p-5 md:p-6 rounded-[16px] shadow-sm border border-border/50 relative w-full mt-2">
+           <form className="flex flex-col gap-4">
+             
+             {/* Top row of form: 3 inputs */}
+             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <Input placeholder="Your Name" className="h-12 bg-muted/50 border-transparent text-[14px] text-secondary" />
+                <Input placeholder="Phone Number" type="tel" className="h-12 bg-muted/50 border-transparent text-[14px] text-secondary" />
+                <Input placeholder="Email Address" type="email" className="h-12 bg-muted/50 border-transparent text-[14px] text-secondary" />
+             </div>
+
+             {/* Bottom row of form: Packages and Button */}
+             <div className="flex flex-col md:flex-row gap-4 items-stretch">
+                <div className="flex-1">
+                  <RadioGroup defaultValue="A" className="grid grid-cols-2 gap-4 h-full">
+                    <div className="relative">
                       <RadioGroupItem value="A" id="pkg-a" className="peer sr-only" />
-                      <label htmlFor="pkg-a" className="flex flex-col p-3 border-2 border-muted bg-transparent rounded-lg cursor-pointer peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5 transition-all h-full justify-center">
-                        <span className="font-bold text-secondary text-sm">Package A</span>
-                        <span className="text-[11px] text-secondary/60 mt-0.5 leading-tight">10 Hrs In-Car</span>
-                        {/* Space to add more info later */}
-                        <div className="mt-1 min-h-[12px]"></div>
+                      <label htmlFor="pkg-a" className="flex flex-col px-4 py-3 border-2 border-muted bg-transparent rounded-xl cursor-pointer peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5 transition-all h-full justify-center min-h-[64px]">
+                        <span className="font-bold text-secondary text-[14px]">Package A</span>
+                        <span className="text-[12px] text-secondary/60 leading-tight mt-0.5">10 Hrs In-Car</span>
                       </label>
                     </div>
-                    <div className="relative flex-1">
+                    <div className="relative">
                       <RadioGroupItem value="B" id="pkg-b" className="peer sr-only" />
-                      <label htmlFor="pkg-b" className="flex flex-col p-3 border-2 border-muted bg-transparent rounded-lg cursor-pointer peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5 transition-all h-full justify-center">
-                        <span className="font-bold text-secondary text-sm">Package B</span>
-                        <span className="text-[11px] text-secondary/60 mt-0.5 leading-tight">5 Hrs (Refresher)</span>
-                        {/* Space to add more info later */}
-                        <div className="mt-1 min-h-[12px]"></div>
+                      <label htmlFor="pkg-b" className="flex flex-col px-4 py-3 border-2 border-muted bg-transparent rounded-xl cursor-pointer peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5 transition-all h-full justify-center min-h-[64px]">
+                        <span className="font-bold text-secondary text-[14px]">Package B</span>
+                        <span className="text-[12px] text-secondary/60 leading-tight mt-0.5">5 Hrs (Refresher)</span>
                       </label>
                     </div>
                   </RadioGroup>
                 </div>
-              </div>
-
-              <Button className="w-full h-12 bg-primary hover:bg-primary/90 text-white rounded-md text-[15px] font-bold shadow-sm border-0 tracking-wide mt-2">
-                Let's get started
-              </Button>
-              <p className="text-[10px] text-center text-secondary/50 mt-1 font-medium">100% privacy. No spam ever.</p>
-            </form>
-          </div>
-        </div>
-
-        {/* Right Side: Photo */}
-        <div className="w-full md:w-[40%] relative flex justify-end md:justify-end">
-          <div className="relative w-full max-w-[340px] aspect-[4/5]">
-             <div className="absolute inset-0 bg-primary rounded-[16px] transform rotate-2 opacity-10"></div>
-             <img 
-               src="/src/assets/gene-hero.jpg" 
-               alt="Gene teaching a student" 
-               className="relative rounded-[16px] w-full h-full object-cover shadow-lg object-top"
-             />
-             <div className="absolute -bottom-4 -left-4 bg-white p-3 rounded-xl shadow-md flex items-center gap-2 max-w-[160px] z-20">
-                <div className="bg-[#E8F3EB] p-2 rounded-full text-[#2E7D32] shrink-0">
-                  <HeartHandshake className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="font-bold text-secondary leading-tight text-xs">Patient Mentor</p>
-                  <p className="text-[10px] text-secondary/60">1-on-1 instruction</p>
+                
+                <div className="md:w-[280px] flex flex-col justify-center">
+                  <Button className="w-full h-full min-h-[64px] bg-primary hover:bg-primary/90 text-white rounded-xl text-[16px] font-bold shadow-sm border-0 tracking-wide">
+                    Let's get started
+                  </Button>
                 </div>
              </div>
-          </div>
+             
+           </form>
         </div>
 
       </div>
