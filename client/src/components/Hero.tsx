@@ -24,8 +24,8 @@ export function Hero() {
           </div>
           
           {/* Right: Photo and Text side by side without a box */}
-          <div className="w-full lg:w-[480px] flex flex-row items-center justify-center lg:justify-start gap-5 md:gap-6">
-            <div className="relative w-32 h-32 md:w-36 md:h-36 shrink-0 z-10">
+          <div className="w-full lg:w-[500px] flex flex-row items-center justify-center lg:justify-start gap-6 md:gap-8">
+            <div className="relative w-40 h-40 md:w-44 md:h-44 shrink-0 z-10">
                <div className="absolute inset-0 bg-primary rounded-[20px] transform rotate-6 opacity-15"></div>
                <div className="absolute inset-0 bg-secondary rounded-[20px] transform -rotate-3 opacity-10"></div>
                <img 
@@ -35,9 +35,20 @@ export function Hero() {
                />
             </div>
             <div className="flex-1 text-left max-w-[280px] lg:max-w-none">
-              <p className="text-[15px] md:text-[17px] text-secondary/80 font-medium leading-relaxed">
-                Patient, supportive guidance tailored to you. Learn at your own pace and pass your road test with confidence in <strong className="text-secondary font-bold">Toronto</strong>.
-              </p>
+              <ul className="text-[15px] md:text-[16px] text-secondary/80 font-medium leading-relaxed space-y-3">
+                <li className="flex items-start gap-2">
+                  <span className="text-primary mt-1">•</span>
+                  <span>Patient, supportive guidance</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-primary mt-1">•</span>
+                  <span>Learn at your own pace</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-primary mt-1">•</span>
+                  <span>Pass with confidence in <strong className="text-secondary font-bold">Toronto</strong></span>
+                </li>
+              </ul>
             </div>
           </div>
           
