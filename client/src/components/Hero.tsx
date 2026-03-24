@@ -7,14 +7,14 @@ export function Hero() {
     <section className="relative w-full bg-[#f4f6f8] font-sans text-secondary pb-8 pt-10 md:pt-16 overflow-hidden">
       <div className="container mx-auto px-4 md:px-8 max-w-6xl flex-1 flex flex-col gap-8 md:gap-10">
         
-        {/* Top Section: Headline (Left) - Photo (Middle) - Subtext (Right) */}
-        <div className="flex flex-col md:flex-row items-center gap-6 md:gap-8 justify-between w-full">
+        {/* Top Section: Headline & Author info */}
+        <div className="flex flex-col lg:flex-row items-center gap-6 lg:gap-12 justify-between w-full max-w-5xl mx-auto">
           
-          {/* Left Text: Nervous section */}
-          <div className="flex-1 md:text-right text-center order-1 md:order-1">
-            <h1 className="text-[36px] md:text-[34px] lg:text-[40px] font-extrabold leading-[1.15] text-secondary tracking-tight">
+          {/* Left Text: Headline */}
+          <div className="flex-1 text-center lg:text-left">
+            <h1 className="text-[38px] md:text-[46px] lg:text-[52px] font-extrabold leading-[1.15] text-secondary tracking-tight">
               Nervous about driving? <br className="hidden md:block"/>
-              <span className="text-primary relative inline-block mt-1 md:mt-0">
+              <span className="text-primary relative inline-block mt-2 md:mt-3">
                 Let's change that together.
                 <svg className="absolute w-full h-3 -bottom-1 left-0 text-primary/20 -z-10" viewBox="0 0 100 20" preserveAspectRatio="none">
                   <path d="M0,10 Q50,20 100,10" stroke="currentColor" strokeWidth="8" fill="none" strokeLinecap="round"/>
@@ -23,22 +23,22 @@ export function Hero() {
             </h1>
           </div>
           
-          {/* Middle: Photo */}
-          <div className="relative w-48 h-48 md:w-44 md:h-44 shrink-0 z-10 mx-auto order-2 md:order-2 mt-2 md:mt-0">
-             <div className="absolute inset-0 bg-primary rounded-[20px] transform rotate-6 opacity-15"></div>
-             <div className="absolute inset-0 bg-secondary rounded-[20px] transform -rotate-3 opacity-10"></div>
-             <img 
-               src="/src/assets/gene-hero.jpg" 
-               alt="Gene teaching a student" 
-               className="relative rounded-[20px] w-full h-full object-cover shadow-lg object-top border-[4px] border-white"
-             />
-          </div>
-
-          {/* Right Text: Toronto section */}
-          <div className="flex-1 md:text-left text-center order-3 md:order-3 mt-2 md:mt-0">
-            <p className="text-[16px] md:text-[16px] text-secondary/80 font-medium leading-relaxed max-w-[340px] mx-auto md:mx-0 px-4 md:px-0 bg-white/50 md:bg-transparent py-3 md:py-0 rounded-2xl border border-white md:border-transparent shadow-sm md:shadow-none">
-              Patient, supportive guidance tailored to you. Learn at your own pace and pass your road test with confidence in <strong className="text-secondary font-bold">Toronto</strong>.
-            </p>
+          {/* Right: Photo and Text combined */}
+          <div className="w-full lg:w-[450px] flex items-center gap-4 md:gap-5 bg-white/60 p-4 rounded-[24px] border border-border/50">
+            <div className="relative w-28 h-28 md:w-32 md:h-32 shrink-0 z-10">
+               <div className="absolute inset-0 bg-primary rounded-[16px] transform rotate-6 opacity-15"></div>
+               <div className="absolute inset-0 bg-secondary rounded-[16px] transform -rotate-3 opacity-10"></div>
+               <img 
+                 src="/src/assets/gene-hero.jpg" 
+                 alt="Gene teaching a student" 
+                 className="relative rounded-[16px] w-full h-full object-cover shadow-sm object-top border-[3px] border-white"
+               />
+            </div>
+            <div className="flex-1 text-left">
+              <p className="text-[14px] md:text-[15px] text-secondary/80 font-medium leading-relaxed">
+                Patient, supportive guidance tailored to you. Learn at your own pace and pass your road test with confidence in <strong className="text-secondary font-bold">Toronto</strong>.
+              </p>
+            </div>
           </div>
           
         </div>
