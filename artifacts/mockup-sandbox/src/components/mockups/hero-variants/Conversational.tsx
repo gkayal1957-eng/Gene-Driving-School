@@ -6,7 +6,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 // Hypothesis: Driving lessons are scary for beginners. Let's make the hero section feel like a conversation with a supportive mentor.
 export function Conversational() {
   return (
-    <div className="min-h-screen bg-[#FFFBF7] font-sans text-[#2A3B52] flex flex-col relative overflow-hidden">
+    <div className="bg-[#FFFBF7] font-sans text-[#2A3B52] flex flex-col relative overflow-visible">
       <div className="container mx-auto px-6 max-w-6xl pt-6 pb-12 flex-1 flex flex-col">
         {/* Header / Logo */}
         <div className="mb-6 z-50 flex items-center justify-between">
