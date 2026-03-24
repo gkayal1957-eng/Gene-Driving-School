@@ -31,8 +31,8 @@
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
 
-  --font-sans: 'DM Sans', sans-serif;
-  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Inter', sans-serif;
+  --font-cursive: 'Caveat', cursive;
 }
 
 /* LIGHT MODE */
@@ -45,55 +45,42 @@
   --elevate-1: rgba(0,0,0, .03);
   --elevate-2: rgba(0,0,0, .08);
 
-  /* Soft Feminine / Premium Tones */
-  --background: 34 100% 98%;      /* Very soft cream/blush */
-  --foreground: 20 20% 20%;       /* Dark espresso/charcoal for text */
+  /* Exact matched colors */
+  --background: 0 0% 100%;      
+  --foreground: 215 60% 25%;    
 
   --card: 0 0% 100%;
-  --card-foreground: 20 20% 20%;
-  --card-border: 20 15% 90%;
+  --card-foreground: 215 60% 25%;
+  --card-border: 210 20% 90%;
 
   --popover: 0 0% 100%;
-  --popover-foreground: 20 20% 20%;
-  --popover-border: 20 15% 90%;
+  --popover-foreground: 215 60% 25%;
+  --popover-border: 210 20% 90%;
 
-  --primary: 345 35% 65%;         /* Soft rose/mauve */
+  --primary: 24 88% 54%;         /* Orange CTA color #F26D21 */
   --primary-foreground: 0 0% 100%;
-  --primary-border: 345 35% 55%;
+  --primary-border: 24 88% 44%;
 
-  --secondary: 35 40% 90%;        /* Warm sand */
-  --secondary-foreground: 20 20% 20%;
-  --secondary-border: 35 40% 80%;
+  --secondary: 215 60% 25%;       /* Dark blue #1B365D */
+  --secondary-foreground: 0 0% 100%;
+  --secondary-border: 215 60% 15%;
 
-  --muted: 35 40% 95%;
-  --muted-foreground: 20 10% 50%;
-  --muted-border: 35 40% 85%;
+  --muted: 210 15% 95%;          /* Light grey for form background #F0F2F5 */
+  --muted-foreground: 215 15% 45%;
+  --muted-border: 210 20% 85%;
 
-  --accent: 345 35% 95%;          /* Very light rose background */
-  --accent-foreground: 345 35% 35%;
-  --accent-border: 345 35% 85%;
+  --accent: 210 20% 95%;          
+  --accent-foreground: 215 60% 25%;
+  --accent-border: 210 20% 85%;
 
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
 
-  --border: 20 15% 90%;
-  --input: 20 15% 90%;
-  --ring: 345 35% 65%;
+  --border: 210 20% 85%;
+  --input: 0 0% 100%;
+  --ring: 24 88% 54%;
 
-  --radius: 0.75rem;
-}
-
-.dark {
-  /* Minimal dark mode support as this is meant to be a bright, fresh, premium page */
-  --background: 20 20% 15%;
-  --foreground: 34 100% 98%;
-  --card: 20 20% 20%;
-  --card-foreground: 34 100% 98%;
-  --border: 20 20% 30%;
-  --primary: 345 35% 65%;
-  --primary-foreground: 0 0% 100%;
-  --muted: 20 20% 25%;
-  --muted-foreground: 20 10% 70%;
+  --radius: 0.25rem;
 }
 
 @layer base {
@@ -104,7 +91,7 @@
     @apply font-sans antialiased bg-background text-foreground selection:bg-primary/20 selection:text-primary-foreground;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-serif tracking-tight text-foreground/90;
+    @apply text-secondary font-bold font-sans;
   }
 }
 
