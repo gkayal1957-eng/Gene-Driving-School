@@ -72,14 +72,14 @@ export function Hero() {
           
           {/* Right Image Area */}
           <div className="w-full lg:w-[55%] relative flex justify-end z-10 pt-8 lg:pt-0">
-             <div className="lg:absolute lg:right-[-20%] lg:bottom-[-2%] lg:h-[105%] lg:w-[110%]">
+             <div className="lg:absolute lg:right-[-5%] lg:bottom-[0%] lg:h-[110%] lg:w-[130%] flex items-end justify-end pointer-events-none">
                <img
                   src="/src/assets/gene-hero.jpg"
                   alt="Gene, Professional Driving Instructor"
-                  className="w-full h-full object-cover object-center rounded-xl lg:rounded-none drop-shadow-2xl"
+                  className="w-full h-auto max-h-full object-contain object-right-bottom rounded-xl lg:rounded-none drop-shadow-xl"
                   style={{
-                    WebkitMaskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)',
-                    maskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)'
+                    WebkitMaskImage: 'linear-gradient(to right, transparent, black 15%)',
+                    maskImage: 'linear-gradient(to right, transparent, black 15%)'
                   }}
                 />
              </div>
