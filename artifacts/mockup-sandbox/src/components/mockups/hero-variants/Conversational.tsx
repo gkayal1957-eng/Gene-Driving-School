@@ -1,5 +1,7 @@
-import { Star, CheckCircle2, Navigation, MessageCircle, HeartHandshake } from "lucide-react";
+import { Star, MessageCircle, HeartHandshake } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 // Hypothesis: Driving lessons are scary for beginners. Let's make the hero section feel like a conversation with a supportive mentor.
 export function Conversational() {
@@ -9,18 +11,18 @@ export function Conversational() {
         <img 
           src="/src/assets/logo.png" 
           alt="Learn to Drive with Gene" 
-          className="h-32 md:h-40 w-auto object-contain"
+          className="h-24 md:h-32 w-auto object-contain"
         />
       </div>
-      <div className="container mx-auto px-6 max-w-6xl py-12 flex-1 flex items-center">
-        <div className="grid md:grid-cols-2 gap-16 items-center">
+      <div className="container mx-auto px-6 max-w-7xl py-12 flex-1 flex items-center">
+        <div className="grid lg:grid-cols-[1.2fr_1fr] gap-12 lg:gap-16 items-center">
           <div className="space-y-8">
             <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-bold">
               <MessageCircle className="w-4 h-4" />
               <span>Hi, I'm Gene.</span>
             </div>
             
-            <h1 className="text-4xl md:text-5xl font-bold leading-tight">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1]">
               Nervous about driving? <br/>
               <span className="text-[#F26D21]">Let's change that together.</span>
             </h1>
@@ -41,34 +43,45 @@ export function Conversational() {
                 <span className="text-sm font-medium text-[#2A3B52]/60">5.0 from 60+ confident students</span>
               </div>
             </div>
-
-            <div className="flex flex-col sm:flex-row gap-4">
-               <Button className="h-14 px-8 bg-[#F26D21] hover:bg-[#F26D21]/90 rounded-xl text-lg font-bold">
-                 Book a Chat First
-               </Button>
-               <Button variant="outline" className="h-14 px-8 border-[#2A3B52]/20 text-[#2A3B52] hover:bg-[#2A3B52]/5 rounded-xl text-lg font-bold">
-                 See Lesson Plans
-               </Button>
-            </div>
           </div>
 
-          <div className="relative">
-             <div className="absolute inset-0 bg-[#F26D21] rounded-[40px] transform rotate-3 opacity-10"></div>
-             <img 
-               src="/__mockup/images/hero.jpg" 
-               alt="Gene teaching a student" 
-               className="relative rounded-[32px] w-full object-cover shadow-2xl aspect-square"
-               onError={(e) => { e.currentTarget.src = "https://images.unsplash.com/photo-1549315617-578852df85e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" }}
-             />
-             <div className="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-xl flex items-center gap-4">
-                <div className="bg-[#E8F3EB] p-3 rounded-full text-[#2E7D32]">
-                  <HeartHandshake className="w-6 h-6" />
+          <div className="bg-white p-8 rounded-[32px] shadow-2xl border border-[#F0F2F5] relative z-10">
+             <div className="absolute -top-6 -right-6 w-24 h-24 bg-[#F26D21]/10 rounded-full blur-2xl -z-10"></div>
+             <h3 className="text-2xl font-bold text-[#1B365D] mb-2">Start your registration</h3>
+             <p className="text-[#2A3B52]/60 mb-6 text-sm">Spots are limited – book today to secure your place.</p>
+             
+             <form className="space-y-4">
+                <div className="space-y-3">
+                  <Input placeholder="Your Name" className="h-12 bg-[#F8F9FA] border-transparent" />
+                  <Input placeholder="Phone Number" type="tel" className="h-12 bg-[#F8F9FA] border-transparent" />
+                  <Input placeholder="Email Address" type="email" className="h-12 bg-[#F8F9FA] border-transparent" />
                 </div>
-                <div>
-                  <p className="font-bold text-[#2A3B52]">Supportive Environment</p>
-                  <p className="text-sm text-[#2A3B52]/60">Learn at your own pace</p>
+
+                <div className="pt-2">
+                  <p className="font-semibold text-sm mb-3">Select your package:</p>
+                  <RadioGroup defaultValue="A" className="grid grid-cols-2 gap-3">
+                    <div className="relative">
+                      <RadioGroupItem value="A" id="pkg-a" className="peer sr-only" />
+                      <label htmlFor="pkg-a" className="flex flex-col p-4 border-2 border-[#F8F9FA] rounded-xl cursor-pointer peer-data-[state=checked]:border-[#F26D21] peer-data-[state=checked]:bg-[#F26D21]/5 transition-all">
+                        <span className="font-bold text-[#1B365D]">Package A</span>
+                        <span className="text-xs text-[#2A3B52]/60 mt-1">10 Hrs In-Car + Road Test Prep</span>
+                      </label>
+                    </div>
+                    <div className="relative">
+                      <RadioGroupItem value="B" id="pkg-b" className="peer sr-only" />
+                      <label htmlFor="pkg-b" className="flex flex-col p-4 border-2 border-[#F8F9FA] rounded-xl cursor-pointer peer-data-[state=checked]:border-[#F26D21] peer-data-[state=checked]:bg-[#F26D21]/5 transition-all">
+                        <span className="font-bold text-[#1B365D]">Package B</span>
+                        <span className="text-xs text-[#2A3B52]/60 mt-1">5 Hrs In-Car (Refresher)</span>
+                      </label>
+                    </div>
+                  </RadioGroup>
                 </div>
-             </div>
+
+                <Button className="w-full h-14 bg-[#F26D21] hover:bg-[#F26D21]/90 rounded-xl text-lg font-bold shadow-md mt-2">
+                  Claim My Spot! →
+                </Button>
+                <p className="text-xs text-center text-[#2A3B52]/50 mt-2">100% privacy. No spam ever.</p>
+             </form>
           </div>
         </div>
       </div>
