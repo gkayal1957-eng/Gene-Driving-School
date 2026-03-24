@@ -1,21 +1,16 @@
-import { Star, MessageCircle, HeartHandshake } from "lucide-react";
+import { Star, HeartHandshake } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 export function Hero() {
   return (
-    <section className="relative w-full bg-[#f4f6f8] font-sans text-secondary pb-12 pt-16">
+    <section className="relative w-full bg-[#f4f6f8] font-sans text-secondary pb-12 pt-8">
       <div className="container mx-auto px-4 md:px-8 max-w-6xl flex-1 flex flex-col">
         
-        {/* Copy Section (Compact) */}
-        <div className="mb-8 max-w-3xl">
-          <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-3 py-1.5 rounded-full text-sm font-bold mb-4">
-            <MessageCircle className="w-4 h-4" />
-            <span>Hi, I'm Gene.</span>
-          </div>
-          
-          <h1 className="text-[2.5rem] md:text-5xl lg:text-[46px] font-bold leading-[1.1] mb-4 text-secondary tracking-tight">
+        {/* Copy Section (Compact & Moved Up) */}
+        <div className="mb-6 max-w-3xl">
+          <h1 className="text-[2.5rem] md:text-5xl lg:text-[46px] font-bold leading-[1.1] mb-3 text-secondary tracking-tight">
             Nervous about driving? <br className="hidden md:block" />
             <span className="text-primary">Let's change that together.</span>
           </h1>

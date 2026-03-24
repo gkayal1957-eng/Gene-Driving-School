@@ -1,4 +1,3 @@
-import { Button } from "@/components/ui/button";
 import { Star } from "lucide-react";
 
 export function Header() {
@@ -9,19 +8,28 @@ export function Header() {
           <img 
             src="/src/assets/logo.png" 
             alt="Learn to Drive with Gene" 
-            className="h-14 md:h-16 w-auto object-contain"
+            className="h-24 md:h-32 w-auto object-contain"
           />
         </a>
 
-        <div className="hidden md:flex items-center gap-4">
-          <div className="flex gap-1 text-[#FFC107]">
-            <Star className="w-5 h-5 fill-current" />
-            <Star className="w-5 h-5 fill-current" />
-            <Star className="w-5 h-5 fill-current" />
-            <Star className="w-5 h-5 fill-current" />
-            <Star className="w-5 h-5 fill-current" />
-          </div>
-          <span className="text-sm font-bold text-secondary">5.0 Google Rating</span>
+        <div className="hidden md:flex flex-col items-end">
+          <a 
+            href="https://www.google.com/search?q=learn+to+drive+with+gene+toronto" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="group flex flex-col items-end hover:opacity-80 transition-opacity"
+          >
+            <div className="flex gap-1 text-[#FFC107] mb-1">
+              <Star className="w-5 h-5 fill-current" />
+              <Star className="w-5 h-5 fill-current" />
+              <Star className="w-5 h-5 fill-current" />
+              <Star className="w-5 h-5 fill-current" />
+              <Star className="w-5 h-5 fill-current" />
+            </div>
+            <span className="text-sm font-bold text-primary underline underline-offset-4">
+              Read what students have to say
+            </span>
+          </a>
         </div>
 
         {/* Mobile menu button */}
