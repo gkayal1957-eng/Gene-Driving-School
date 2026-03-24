@@ -28,14 +28,16 @@ export function Header() {
               905.928.1093
             </a>
           </div>
-          <a 
-            href="https://www.google.com/search?q=learn+to+drive+with+gene+toronto" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="text-sm font-bold text-primary underline underline-offset-4 hover:opacity-80 transition-opacity text-center md:text-right"
-          >
-            Read what students have to say
-          </a>
+          <p className="mt-2 text-[14px] text-center md:text-right">
+            ⭐ <a 
+              href="https://www.google.com/search?q=learn+to+drive+with+gene+toronto" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="underline text-secondary font-medium hover:text-primary transition-colors"
+            >
+              See what students have to say on Google →
+            </a>
+          </p>
         </div>
 
       </div>
