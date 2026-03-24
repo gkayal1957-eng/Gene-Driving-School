@@ -28,12 +28,13 @@ export function Header() {
               905.928.1093
             </a>
           </div>
-          <p className="mt-2 text-[14px] text-center md:text-right">
+          <p style={{ marginTop: '10px', fontSize: '14px' }} className="text-center md:text-right">
             ⭐ <a 
               href="https://www.google.com/search?q=learn+to+drive+with+gene+toronto" 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="underline text-secondary font-medium hover:text-primary transition-colors"
+              style={{ textDecoration: 'underline', color: '#000' }}
+              className="hover:opacity-80 transition-opacity"
             >
               See what students have to say on Google →
             </a>
