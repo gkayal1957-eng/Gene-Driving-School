@@ -1,4 +1,4 @@
-import { Star, HeartHandshake } from "lucide-react";
+import { HeartHandshake } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -8,7 +8,7 @@ export function Hero() {
     <section className="relative w-full bg-[#f4f6f8] font-sans text-secondary pb-12 pt-8">
       <div className="container mx-auto px-4 md:px-8 max-w-6xl flex-1 flex flex-col">
         
-        {/* Copy Section (Compact & Moved Up) */}
+        {/* Copy Section */}
         <div className="mb-6 max-w-3xl">
           <h1 className="text-[2.5rem] md:text-5xl lg:text-[46px] font-bold leading-[1.1] mb-3 text-secondary tracking-tight">
             Nervous about driving? <br className="hidden md:block" />
@@ -21,10 +21,10 @@ export function Hero() {
         </div>
 
         {/* Side by Side: Photo and Form */}
-        <div className="grid lg:grid-cols-[1.2fr_1fr] gap-8 lg:gap-12 items-stretch flex-1">
+        <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-stretch w-full">
           
           {/* Left side: Photo */}
-          <div className="relative h-full min-h-[350px] lg:min-h-[450px] w-full flex items-center">
+          <div className="relative flex-1 w-full lg:w-1/2 min-h-[350px] lg:min-h-[500px]">
              <div className="absolute inset-0 bg-primary rounded-[24px] transform -rotate-2 opacity-10"></div>
              <img 
                src="/src/assets/gene-hero.jpg" 
@@ -40,20 +40,10 @@ export function Hero() {
                   <p className="text-[11px] text-secondary/60">1-on-1 instruction</p>
                 </div>
              </div>
-             <div className="absolute top-4 -left-2 bg-white p-3 rounded-xl shadow-lg flex items-center gap-2">
-                <div className="flex text-[#FFC107]">
-                  <Star className="w-4 h-4 fill-current" />
-                  <Star className="w-4 h-4 fill-current" />
-                  <Star className="w-4 h-4 fill-current" />
-                  <Star className="w-4 h-4 fill-current" />
-                  <Star className="w-4 h-4 fill-current" />
-                </div>
-                <span className="font-bold text-xs">5.0</span>
-             </div>
           </div>
 
           {/* Right side: Form */}
-          <div id="form" className="bg-white p-6 md:p-8 rounded-[24px] shadow-xl border border-border/50 relative z-10 w-full flex flex-col justify-center">
+          <div className="flex-1 w-full lg:w-1/2 bg-white p-6 md:p-8 rounded-[24px] shadow-xl border border-border/50 relative z-10 flex flex-col justify-center">
              <div className="absolute -top-6 -right-6 w-24 h-24 bg-primary/10 rounded-full blur-2xl -z-10"></div>
              <h3 className="text-xl md:text-2xl font-bold text-secondary mb-1">Start your registration</h3>
              <p className="text-secondary/60 mb-5 text-sm">Spots are limited – book today.</p>
