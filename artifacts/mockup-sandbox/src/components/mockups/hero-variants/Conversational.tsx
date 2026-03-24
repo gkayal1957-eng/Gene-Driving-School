@@ -4,15 +4,15 @@ import { Button } from "@/components/ui/button";
 // Hypothesis: Driving lessons are scary for beginners. Let's make the hero section feel like a conversation with a supportive mentor.
 export function Conversational() {
   return (
-    <div className="min-h-screen bg-[#FFFBF7] font-sans text-[#2A3B52] flex items-center relative">
-      <div className="absolute top-6 left-6 z-50">
+    <div className="min-h-screen bg-[#FFFBF7] font-sans text-[#2A3B52] flex flex-col relative">
+      <div className="pt-6 pl-6 z-50">
         <img 
           src="/src/assets/logo.png" 
           alt="Learn to Drive with Gene" 
-          className="h-40 md:h-48 w-auto object-contain"
+          className="h-32 md:h-40 w-auto object-contain"
         />
       </div>
-      <div className="container mx-auto px-6 max-w-6xl py-20">
+      <div className="container mx-auto px-6 max-w-6xl py-12 flex-1 flex items-center">
         <div className="grid md:grid-cols-2 gap-16 items-center">
           <div className="space-y-8">
             <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-bold">
