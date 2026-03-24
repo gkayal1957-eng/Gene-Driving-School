@@ -34,21 +34,33 @@ export function Hero() {
                  className="relative rounded-[20px] w-full h-full object-cover shadow-lg object-top border-[4px] border-white"
                />
             </div>
-            <div className="flex-1 text-left max-w-[280px] lg:max-w-none">
-              <ul className="text-[15px] md:text-[16px] text-secondary/80 font-medium leading-relaxed space-y-3">
-                <li className="flex items-start gap-2">
-                  <span className="text-primary mt-1">•</span>
-                  <span>Patient, supportive guidance</span>
+            <div className="flex-1 text-left max-w-[280px] lg:max-w-none flex flex-col gap-4">
+              <ul className="text-[15px] md:text-[16px] text-secondary/80 font-medium leading-snug space-y-3">
+                <li className="flex items-start gap-2.5">
+                  <span className="text-primary text-lg leading-none mt-[-2px]">•</span>
+                  <span>Patient, encouraging instruction</span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-primary mt-1">•</span>
+                <li className="flex items-start gap-2.5">
+                  <span className="text-primary text-lg leading-none mt-[-2px]">•</span>
                   <span>Learn at your own pace</span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-primary mt-1">•</span>
-                  <span>Pass with confidence in <strong className="text-secondary font-bold">Toronto</strong></span>
+                <li className="flex items-start gap-2.5">
+                  <span className="text-primary text-lg leading-none mt-[-2px]">•</span>
+                  <span>Drive with confidence in <strong className="text-secondary font-bold">Toronto</strong></span>
                 </li>
               </ul>
+              <div className="mt-1 pt-3 border-t border-border/60">
+                <a 
+                  href="https://www.google.com/search?q=learn+to+drive+with+gene+toronto" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-secondary hover:text-primary transition-colors group"
+                >
+                  <span className="text-yellow-500 text-lg leading-none">★★★★★</span>
+                  <span className="underline decoration-primary/30 underline-offset-4 group-hover:decoration-primary">See what our students have to say</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="ml-0.5"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </a>
+              </div>
             </div>
           </div>
           
