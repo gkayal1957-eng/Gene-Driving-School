@@ -4,7 +4,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 export function Hero() {
   return (
-    <section className="relative w-full bg-[#f4f6f8] font-sans text-secondary pb-8 pt-6 overflow-hidden">
+    <section className="relative w-full bg-[#f4f6f8] font-sans text-secondary pb-8 pt-10 md:pt-16 overflow-hidden">
       <div className="container mx-auto px-4 md:px-8 max-w-6xl flex-1 flex flex-col gap-8 md:gap-10">
         
         {/* Top Section: Headline (Left) - Photo (Middle) - Subtext (Right) */}
@@ -32,10 +32,6 @@ export function Hero() {
                alt="Gene teaching a student" 
                className="relative rounded-[20px] w-full h-full object-cover shadow-lg object-top border-[4px] border-white"
              />
-             <div className="absolute -bottom-3 -right-3 bg-white px-3 py-1.5 rounded-full shadow-md border border-border/40 flex items-center gap-1 z-20">
-               <span className="flex h-2.5 w-2.5 rounded-full bg-green-500"></span>
-               <span className="text-[11px] font-bold text-secondary uppercase tracking-wider">Accepting Students</span>
-             </div>
           </div>
 
           {/* Right Text: Toronto section */}
