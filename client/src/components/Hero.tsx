@@ -40,16 +40,16 @@ export function Hero() {
               </div>
               <div className="flex-1 text-left max-w-[280px] lg:max-w-none flex flex-col gap-4">
                 <ul className="text-[15px] md:text-[16px] text-secondary/80 font-medium leading-snug space-y-3">
-                  <li className="flex items-start gap-2.5">
-                    <span className="text-primary text-lg leading-none mt-[-2px]">•</span>
+                  <li className="flex items-center gap-2.5">
+                    <span className="text-primary text-xl leading-none mb-[2px]">•</span>
                     <span>Patient, encouraging instruction</span>
                   </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="text-primary text-lg leading-none mt-[-2px]">•</span>
+                  <li className="flex items-center gap-2.5">
+                    <span className="text-primary text-xl leading-none mb-[2px]">•</span>
                     <span>Learn at your own pace</span>
                   </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="text-primary text-lg leading-none mt-[-2px]">•</span>
+                  <li className="flex items-center gap-2.5">
+                    <span className="text-primary text-xl leading-none mb-[2px]">•</span>
                     <span>Drive with confidence in <strong className="text-secondary font-bold">Toronto</strong></span>
                   </li>
                 </ul>
