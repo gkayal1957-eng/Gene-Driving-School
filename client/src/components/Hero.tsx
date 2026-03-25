@@ -24,8 +24,8 @@ export function Hero() {
           </div>
           
           {/* Right: Photo and Text side by side without a box */}
-          <div className="w-full lg:w-[500px] flex flex-row items-center justify-center lg:justify-start gap-6 md:gap-8">
-            <div className="relative w-40 h-40 md:w-44 md:h-44 shrink-0 z-10">
+          <div className="w-full lg:w-[500px] flex flex-row items-start justify-center lg:justify-start gap-6 md:gap-8">
+            <div className="relative w-40 h-40 md:w-44 md:h-44 shrink-0 z-10 -mt-8 md:-mt-10">
                {/* Accent elements behind the photo to make it pop */}
                <div className="absolute -inset-2 bg-gradient-to-br from-primary/30 to-secondary/10 rounded-full blur-sm transform rotate-6 opacity-60"></div>
                <div className="absolute inset-0 bg-primary rounded-full transform -rotate-3 opacity-20"></div>
@@ -36,7 +36,7 @@ export function Hero() {
                  className="relative rounded-full w-full h-full object-cover shadow-[0_8px_30px_rgb(0,0,0,0.12)] object-top border-[4px] border-primary/20 ring-[4px] ring-white"
                />
             </div>
-            <div className="flex-1 text-left max-w-[280px] lg:max-w-none flex flex-col gap-4">
+            <div className="flex-1 text-left max-w-[280px] lg:max-w-none flex flex-col gap-4 mt-2">
               <ul className="text-[15px] md:text-[16px] text-secondary/80 font-medium leading-snug space-y-3">
                 <li className="flex items-start gap-2.5">
                   <span className="text-primary text-lg leading-none mt-[-2px]">•</span>
