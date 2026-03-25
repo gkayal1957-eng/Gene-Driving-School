@@ -69,7 +69,8 @@ export function Hero() {
                  <img 
                    src="/src/assets/gene-hero-new.png" 
                    alt="Gene teaching a student" 
-                   className="relative rounded-full w-full h-full object-cover shadow-[0_8px_30px_rgb(0,0,0,0.12)] object-top border-[4px] border-primary/20 ring-[4px] ring-white"
+                   className="relative rounded-full w-full h-full object-cover shadow-[0_8px_30px_rgb(0,0,0,0.12)] border-[4px] border-primary/20 ring-[4px] ring-white"
+                   style={{ objectPosition: "50% 18%" }}
                  />
               </div>
               <div className="flex-1 text-left max-w-[280px] lg:max-w-none flex flex-col gap-4">
