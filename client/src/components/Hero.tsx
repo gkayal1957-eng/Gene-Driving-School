@@ -1,9 +1,45 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Phone, MessageSquare } from "lucide-react";
+import { Phone, MessageSquare, CheckCircle2 } from "lucide-react";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
 
 export function Hero() {
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [pkg, setPkg] = useState("A");
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitted, setSubmitted] = useState(false);
+
+  const mutation = useMutation({
+    mutationFn: (data: { name: string; phone: string; email: string; package: string }) =>
+      apiRequest("POST", "/api/leads", data),
+    onSuccess: () => {
+      setSubmitted(true);
+    },
+    onError: (err: any) => {
+      console.error(err);
+    },
+  });
+
+  function validate() {
+    const e: Record<string, string> = {};
+    if (!name.trim()) e.name = "Please enter your name";
+    if (!phone.trim()) e.phone = "Please enter your phone number";
+    if (!email.trim() || !email.includes("@")) e.email = "Please enter a valid email";
+    setErrors(e);
+    return Object.keys(e).length === 0;
+  }
+
+  function handleSubmit(ev: React.FormEvent) {
+    ev.preventDefault();
+    if (!validate()) return;
+    mutation.mutate({ name, phone, email, package: pkg });
+  }
+
   return (
     <section className="relative w-full bg-[#f4f6f8] font-sans text-secondary pb-8 pt-10 md:pt-16 overflow-hidden">
       <div className="container mx-auto px-4 md:px-8 max-w-6xl flex-1 flex flex-col gap-8 md:gap-10">
@@ -28,10 +64,8 @@ export function Hero() {
           <div className="w-full lg:w-fit flex flex-col gap-5">
             <div className="flex flex-row items-center justify-center lg:justify-start gap-6 md:gap-8">
               <div className="relative w-40 h-40 md:w-44 md:h-44 shrink-0 z-10 -mt-4 md:-mt-6">
-                 {/* Accent elements behind the photo to make it pop */}
                  <div className="absolute -inset-2 bg-gradient-to-br from-primary/30 to-secondary/10 rounded-full blur-sm transform rotate-6 opacity-60"></div>
                  <div className="absolute inset-0 bg-primary rounded-full transform -rotate-3 opacity-20"></div>
-                 
                  <img 
                    src="/src/assets/gene-hero.jpg" 
                    alt="Gene teaching a student" 
@@ -88,10 +122,18 @@ export function Hero() {
 
         {/* Bottom Section: Full Width Horizontal Form */}
         <div className="bg-white p-6 md:p-6 rounded-[24px] shadow-xl shadow-primary/5 border border-primary/10 relative w-full mt-6 md:mt-4">
-           {/* Decorative top accent */}
            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1/3 h-1 bg-gradient-to-r from-transparent via-primary/50 to-transparent rounded-b-full"></div>
            
-           <form className="flex flex-col gap-5">
+           {submitted ? (
+             <div className="flex flex-col items-center justify-center py-10 gap-4 text-center">
+               <CheckCircle2 className="w-14 h-14 text-primary" />
+               <h3 className="text-2xl font-bold text-secondary">You're all set, {name.split(" ")[0]}!</h3>
+               <p className="text-secondary/60 text-[15px] max-w-sm">
+                 Thanks for reaching out. Gene will be in touch with you shortly to get you started.
+               </p>
+             </div>
+           ) : (
+           <form className="flex flex-col gap-5" onSubmit={handleSubmit} noValidate>
              
              <div className="text-center md:hidden mb-2">
                <h3 className="text-lg font-bold text-secondary">Ready to get started?</h3>
@@ -100,24 +142,47 @@ export function Hero() {
 
              {/* Top row of form: 3 inputs */}
              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
-                <div className="relative">
-                  <Input placeholder="Your Name" className="h-14 bg-[#f8fafc] border-border/60 focus:border-primary/50 focus:bg-white text-[15px] text-secondary px-5 rounded-xl transition-all" />
+                <div className="relative flex flex-col gap-1">
+                  <Input
+                    data-testid="input-name"
+                    placeholder="Your Name"
+                    value={name}
+                    onChange={e => setName(e.target.value)}
+                    className={`h-14 bg-[#f8fafc] border-border/60 focus:border-primary/50 focus:bg-white text-[15px] text-secondary px-5 rounded-xl transition-all ${errors.name ? "border-red-400" : ""}`}
+                  />
+                  {errors.name && <span className="text-red-500 text-xs px-1">{errors.name}</span>}
                 </div>
-                <div className="relative">
-                  <Input placeholder="Phone Number" type="tel" className="h-14 bg-[#f8fafc] border-border/60 focus:border-primary/50 focus:bg-white text-[15px] text-secondary px-5 rounded-xl transition-all" />
+                <div className="relative flex flex-col gap-1">
+                  <Input
+                    data-testid="input-phone"
+                    placeholder="Phone Number"
+                    type="tel"
+                    value={phone}
+                    onChange={e => setPhone(e.target.value)}
+                    className={`h-14 bg-[#f8fafc] border-border/60 focus:border-primary/50 focus:bg-white text-[15px] text-secondary px-5 rounded-xl transition-all ${errors.phone ? "border-red-400" : ""}`}
+                  />
+                  {errors.phone && <span className="text-red-500 text-xs px-1">{errors.phone}</span>}
                 </div>
-                <div className="relative">
-                  <Input placeholder="Email Address" type="email" className="h-14 bg-[#f8fafc] border-border/60 focus:border-primary/50 focus:bg-white text-[15px] text-secondary px-5 rounded-xl transition-all" />
+                <div className="relative flex flex-col gap-1">
+                  <Input
+                    data-testid="input-email"
+                    placeholder="Email Address"
+                    type="email"
+                    value={email}
+                    onChange={e => setEmail(e.target.value)}
+                    className={`h-14 bg-[#f8fafc] border-border/60 focus:border-primary/50 focus:bg-white text-[15px] text-secondary px-5 rounded-xl transition-all ${errors.email ? "border-red-400" : ""}`}
+                  />
+                  {errors.email && <span className="text-red-500 text-xs px-1">{errors.email}</span>}
                 </div>
              </div>
 
              {/* Bottom row of form: Packages and Button */}
              <div className="flex flex-col md:flex-row gap-4 md:gap-5 items-stretch mt-1">
                 <div className="flex-1">
-                  <RadioGroup defaultValue="A" className="grid grid-cols-1 sm:grid-cols-2 gap-3 h-full">
+                  <RadioGroup value={pkg} onValueChange={setPkg} className="grid grid-cols-1 sm:grid-cols-2 gap-3 h-full">
                     <div className="relative h-full">
                       <RadioGroupItem value="A" id="pkg-a" className="peer sr-only" />
-                      <label htmlFor="pkg-a" className="flex flex-col px-5 py-4 border-2 border-border/60 bg-[#f8fafc] rounded-xl cursor-pointer peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5 hover:border-primary/30 transition-all h-full justify-center">
+                      <label htmlFor="pkg-a" data-testid="radio-package-a" className="flex flex-col px-5 py-4 border-2 border-border/60 bg-[#f8fafc] rounded-xl cursor-pointer peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5 hover:border-primary/30 transition-all h-full justify-center">
                         <div className="flex justify-between items-center mb-1">
                           <span className="font-bold text-secondary text-[16px]">Package A</span>
                           <span className="w-4 h-4 rounded-full border border-primary/30 peer-data-[state=checked]:border-primary peer-data-[state=checked]:border-[4px] bg-white transition-all"></span>
@@ -127,7 +192,7 @@ export function Hero() {
                     </div>
                     <div className="relative h-full">
                       <RadioGroupItem value="B" id="pkg-b" className="peer sr-only" />
-                      <label htmlFor="pkg-b" className="flex flex-col px-5 py-4 border-2 border-border/60 bg-[#f8fafc] rounded-xl cursor-pointer peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5 hover:border-primary/30 transition-all h-full justify-center">
+                      <label htmlFor="pkg-b" data-testid="radio-package-b" className="flex flex-col px-5 py-4 border-2 border-border/60 bg-[#f8fafc] rounded-xl cursor-pointer peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5 hover:border-primary/30 transition-all h-full justify-center">
                         <div className="flex justify-between items-center mb-1">
                           <span className="font-bold text-secondary text-[16px]">Package B</span>
                           <span className="w-4 h-4 rounded-full border border-primary/30 peer-data-[state=checked]:border-primary peer-data-[state=checked]:border-[4px] bg-white transition-all"></span>
@@ -139,9 +204,17 @@ export function Hero() {
                 </div>
                 
                 <div className="md:w-[300px] flex flex-col justify-center mt-2 md:mt-0">
-                  <Button className="w-full h-[64px] bg-primary hover:bg-primary/90 text-white rounded-xl text-[17px] font-bold shadow-lg shadow-primary/20 border-0 tracking-wide transition-all hover:-translate-y-0.5">
-                    Let's get started
+                  <Button
+                    data-testid="button-submit"
+                    type="submit"
+                    disabled={mutation.isPending}
+                    className="w-full h-[64px] bg-primary hover:bg-primary/90 text-white rounded-xl text-[17px] font-bold shadow-lg shadow-primary/20 border-0 tracking-wide transition-all hover:-translate-y-0.5 disabled:opacity-70"
+                  >
+                    {mutation.isPending ? "Sending..." : "Let's get started"}
                   </Button>
+                  {mutation.isError && (
+                    <p className="text-red-500 text-xs text-center mt-2">Something went wrong. Please try again.</p>
+                  )}
                   <p className="text-[12px] text-center text-secondary/50 mt-3 font-medium flex items-center justify-center gap-1.5">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
                     100% privacy. No spam ever.
@@ -150,6 +223,7 @@ export function Hero() {
              </div>
              
            </form>
+           )}
         </div>
 
       </div>
