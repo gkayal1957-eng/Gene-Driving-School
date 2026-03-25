@@ -58,7 +58,6 @@ export function Hero() {
                   rel="noopener noreferrer" 
                   className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-secondary hover:text-primary transition-colors group"
                 >
-                  <span className="text-yellow-500 text-lg leading-none">★★★★★</span>
                   <span className="underline decoration-primary/30 underline-offset-4 group-hover:decoration-primary">See what our students have to say</span>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="ml-0.5"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
                 </a>

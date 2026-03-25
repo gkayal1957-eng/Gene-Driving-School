@@ -32,7 +32,6 @@ export default function Home() {
             </div>
 
             <p className="text-[15px] text-center font-medium mt-2">
-              <span className="text-yellow-500 mr-1.5 text-lg">★★★★★</span>
               <a 
                 href="https://www.google.com/search?q=learn+to+drive+with+gene+toronto" 
                 target="_blank" 
