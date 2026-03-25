@@ -216,7 +216,7 @@ export function Hero() {
                     <p className="text-red-500 text-xs text-center mt-2">Something went wrong. Please try again.</p>
                   )}
                   <div className="flex flex-col items-center mt-3 gap-1">
-                    <img src="/src/assets/logo.png" alt="Learn to Drive with Gene" className="h-12 w-auto object-contain" />
+                    <img src="/src/assets/logo.png" alt="Learn to Drive with Gene" className="h-20 w-auto object-contain" />
                     <a href="https://www.learntodrivewithgene.com" target="_blank" rel="noopener noreferrer" className="text-[13px] font-bold text-primary hover:underline underline-offset-2 text-center">
                       www.learntodrivewithgene.com
                     </a>
