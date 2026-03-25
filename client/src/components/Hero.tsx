@@ -215,9 +215,12 @@ export function Hero() {
                   {mutation.isError && (
                     <p className="text-red-500 text-xs text-center mt-2">Something went wrong. Please try again.</p>
                   )}
-                  <a href="https://www.learntodrivewithgene.com" target="_blank" rel="noopener noreferrer" className="text-[13px] font-bold text-primary hover:underline underline-offset-2 text-center mt-3 block">
-                    www.learntodrivewithgene.com
-                  </a>
+                  <div className="flex flex-col items-center mt-3 gap-1">
+                    <img src="/src/assets/logo.png" alt="Learn to Drive with Gene" className="h-12 w-auto object-contain" />
+                    <a href="https://www.learntodrivewithgene.com" target="_blank" rel="noopener noreferrer" className="text-[13px] font-bold text-primary hover:underline underline-offset-2 text-center">
+                      www.learntodrivewithgene.com
+                    </a>
+                  </div>
                   <p className="text-[12px] text-center text-secondary/50 mt-2 font-medium flex items-center justify-center gap-1.5">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
                     100% privacy. No spam ever.
