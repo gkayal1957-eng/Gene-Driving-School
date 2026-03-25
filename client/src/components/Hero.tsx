@@ -66,12 +66,14 @@ export function Hero() {
               <div className="relative w-40 h-40 md:w-44 md:h-44 shrink-0 z-10 -mt-4 md:-mt-6">
                  <div className="absolute -inset-2 bg-gradient-to-br from-primary/30 to-secondary/10 rounded-full blur-sm transform rotate-6 opacity-60"></div>
                  <div className="absolute inset-0 bg-primary rounded-full transform -rotate-3 opacity-20"></div>
-                 <img 
-                   src="/src/assets/gene-hero-new.png" 
-                   alt="Gene teaching a student" 
-                   className="relative rounded-full w-full h-full object-cover shadow-[0_8px_30px_rgb(0,0,0,0.12)] border-[4px] border-primary/20 ring-[4px] ring-white"
-                   style={{ objectPosition: "50% 18%" }}
-                 />
+                 <div className="relative rounded-full w-full h-full overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.12)] border-[4px] border-primary/20 ring-[4px] ring-white">
+                   <img 
+                     src="/src/assets/gene-hero-new.png" 
+                     alt="Gene teaching a student" 
+                     className="w-full h-full object-cover scale-[1.6]"
+                     style={{ objectPosition: "50% 22%" }}
+                   />
+                 </div>
               </div>
               <div className="flex-1 text-left max-w-[280px] lg:max-w-none flex flex-col gap-4">
                 <ul className="text-[15px] md:text-[16px] text-secondary/80 font-medium leading-snug space-y-3">
