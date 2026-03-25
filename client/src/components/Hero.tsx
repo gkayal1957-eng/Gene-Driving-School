@@ -67,7 +67,7 @@ export function Hero() {
                  <div className="absolute -inset-2 bg-gradient-to-br from-primary/30 to-secondary/10 rounded-full blur-sm transform rotate-6 opacity-60"></div>
                  <div className="absolute inset-0 bg-primary rounded-full transform -rotate-3 opacity-20"></div>
                  <img 
-                   src="/src/assets/gene-hero.jpg" 
+                   src="/src/assets/gene-hero-new.png" 
                    alt="Gene teaching a student" 
                    className="relative rounded-full w-full h-full object-cover shadow-[0_8px_30px_rgb(0,0,0,0.12)] object-top border-[4px] border-primary/20 ring-[4px] ring-white"
                  />
