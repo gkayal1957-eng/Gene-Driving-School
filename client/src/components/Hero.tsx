@@ -71,7 +71,7 @@ export function Hero() {
                      src="/src/assets/gene-hero-new.png" 
                      alt="Gene teaching a student" 
                      className="w-full h-full object-cover scale-[1.15]"
-                     style={{ objectPosition: "50% 58%" }}
+                     style={{ objectPosition: "42% 58%" }}
                    />
                  </div>
               </div>
