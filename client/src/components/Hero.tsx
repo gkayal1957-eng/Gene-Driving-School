@@ -106,12 +106,12 @@ export function Hero() {
             </div>
 
             <div className="pt-4 flex justify-center w-full">
-              <div className="bg-primary/10 border border-primary/20 px-6 py-4 rounded-xl flex items-center justify-center gap-4 hover:bg-primary/15 transition-colors shadow-sm w-full md:w-auto">
+              <div className="bg-primary/10 border border-primary/20 px-6 py-4 rounded-xl flex items-center hover:bg-primary/15 transition-colors shadow-sm w-full md:w-auto">
                 <div className="flex gap-3 text-primary border-r border-primary/20 pr-4">
                   <Phone className="w-6 h-6" />
                   <MessageSquare className="w-6 h-6" />
                 </div>
-                <div className="flex flex-col md:flex-row md:items-center md:gap-3">
+                <div className="flex flex-col md:flex-row md:items-center md:gap-3 flex-1 items-center text-center justify-center">
                   <span className="text-[12px] text-secondary/70 uppercase tracking-wider font-bold mb-0.5">Call or Text</span>
                   <a href="tel:9059281093" className="font-bold text-secondary text-[22px] tracking-wide leading-none">
                     905.928.1093
