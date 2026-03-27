@@ -44,8 +44,8 @@ export function Hero() {
     <section className="relative w-full bg-[#f4f6f8] font-sans text-secondary pb-8 pt-10 md:pt-16 overflow-hidden">
       <div className="container mx-auto px-4 md:px-8 max-w-6xl flex-1 flex flex-col gap-8 md:gap-10">
         
-        {/* Headline — full width at top */}
-        <div className="w-full text-center lg:text-left">
+        {/* Headline — full width, centered */}
+        <div className="w-full text-center">
           <h1 className="text-[38px] md:text-[46px] lg:text-[52px] font-extrabold leading-[1.15] text-secondary tracking-tight">
             Nervous about driving? <br className="hidden xl:block"/>
             <span className="text-primary relative inline-block mt-2 md:mt-3">
@@ -57,8 +57,8 @@ export function Hero() {
           </h1>
         </div>
 
-        {/* Photo + Info Row */}
-        <div className="flex flex-col lg:flex-row items-center lg:items-start gap-8 lg:gap-12 w-full">
+        {/* Photo + Bullets + Right Column */}
+        <div className="flex flex-col lg:flex-row items-center lg:items-start gap-8 lg:gap-10 w-full">
 
           {/* Left: Photo */}
           <div className="relative w-44 h-44 md:w-52 md:h-52 shrink-0 z-10">
@@ -74,8 +74,8 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Right: Bullets + Google link + Phone */}
-          <div className="flex-1 flex flex-col gap-5 w-full">
+          {/* Middle: Bullets */}
+          <div className="flex-1 flex flex-col justify-center">
             <ul className="text-[15px] md:text-[16px] text-secondary/80 font-medium leading-snug space-y-3">
               <li className="flex items-center gap-2.5">
                 <span className="text-primary text-xl leading-none mb-[2px]">•</span>
@@ -91,22 +91,49 @@ export function Hero() {
               </li>
             </ul>
 
+            {/* Mobile only: review + call box below bullets */}
+            <div className="flex flex-col gap-4 mt-5 lg:hidden">
+              <a 
+                href="https://www.google.com/search?q=learn+to+drive+with+gene+toronto" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="inline-flex items-center gap-2 px-6 py-2.5 bg-white border border-border/80 rounded-full shadow-sm text-[14px] font-semibold text-secondary hover:text-primary hover:border-primary/40 transition-all group w-fit"
+              >
+                <span>See what our students have to say</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="opacity-70 group-hover:translate-x-0.5 transition-transform"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </a>
+              <div className="bg-primary/10 border border-primary/20 px-6 py-4 rounded-xl flex items-center hover:bg-primary/15 transition-colors shadow-sm">
+                <div className="flex gap-3 text-primary border-r border-primary/20 pr-4">
+                  <Phone className="w-6 h-6" />
+                  <MessageSquare className="w-6 h-6" />
+                </div>
+                <div className="flex flex-col items-center text-center justify-center flex-1">
+                  <span className="text-[12px] text-secondary/70 uppercase tracking-wider font-bold mb-0.5">Call or Text</span>
+                  <a href="tel:9059281093" className="font-bold text-secondary text-[22px] tracking-wide leading-none">
+                    905.928.1093
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Review link + Call box — desktop only */}
+          <div className="hidden lg:flex flex-col gap-4 w-[280px] shrink-0 justify-center">
             <a 
               href="https://www.google.com/search?q=learn+to+drive+with+gene+toronto" 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="inline-flex items-center gap-2 px-6 py-2.5 bg-white border border-border/80 rounded-full shadow-sm text-[14px] font-semibold text-secondary hover:text-primary hover:border-primary/40 transition-all group w-fit"
+              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-white border border-border/80 rounded-full shadow-sm text-[14px] font-semibold text-secondary hover:text-primary hover:border-primary/40 transition-all group w-full"
             >
               <span>See what our students have to say</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="opacity-70 group-hover:translate-x-0.5 transition-transform"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
             </a>
-
-            <div className="bg-primary/10 border border-primary/20 px-6 py-4 rounded-xl flex items-center hover:bg-primary/15 transition-colors shadow-sm w-full md:w-fit">
+            <div className="bg-primary/10 border border-primary/20 px-6 py-4 rounded-xl flex items-center hover:bg-primary/15 transition-colors shadow-sm">
               <div className="flex gap-3 text-primary border-r border-primary/20 pr-4">
                 <Phone className="w-6 h-6" />
                 <MessageSquare className="w-6 h-6" />
               </div>
-              <div className="flex flex-col md:flex-row md:items-center md:gap-3 flex-1 items-center text-center justify-center">
+              <div className="flex flex-col items-center text-center justify-center flex-1">
                 <span className="text-[12px] text-secondary/70 uppercase tracking-wider font-bold mb-0.5">Call or Text</span>
                 <a href="tel:9059281093" className="font-bold text-secondary text-[22px] tracking-wide leading-none">
                   905.928.1093
