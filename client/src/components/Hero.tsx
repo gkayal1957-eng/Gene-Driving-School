@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Phone, MessageSquare, CheckCircle2 } from "lucide-react";
+import { Phone, MessageSquare, CheckCircle2, Star } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 
@@ -44,7 +44,7 @@ export function Hero() {
     <section className="relative w-full bg-[#f4f6f8] font-sans text-secondary pb-8 pt-10 md:pt-16 overflow-hidden">
       <div className="container mx-auto px-4 md:px-8 max-w-6xl flex-1 flex flex-col gap-8 md:gap-10">
         
-        {/* Headline — full width, centered */}
+        {/* Full-width Headline Row */}
         <div className="w-full text-center">
           <h1 className="text-[38px] md:text-[46px] lg:text-[52px] font-extrabold leading-[1.15] text-secondary tracking-tight">
             Nervous about driving? <br className="hidden xl:block"/>
@@ -57,85 +57,72 @@ export function Hero() {
           </h1>
         </div>
 
-        {/* Photo + Bullets + Right Column */}
-        <div className="flex flex-col lg:flex-row items-center lg:items-start gap-8 lg:gap-10 w-full">
+        {/* Content row: Photo+Bullets on left, Review+Contact on right */}
+        <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 w-full">
 
-          {/* Left: Photo */}
-          <div className="relative w-44 h-44 md:w-52 md:h-52 shrink-0 z-10">
-            <div className="absolute -inset-2 bg-gradient-to-br from-primary/30 to-secondary/10 rounded-full blur-sm transform rotate-6 opacity-60"></div>
-            <div className="absolute inset-0 bg-primary rounded-full transform -rotate-3 opacity-20"></div>
-            <div className="relative rounded-full w-full h-full overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.12)] border-[4px] border-primary/20 ring-[4px] ring-white">
-              <img 
-                src="/src/assets/gene-hero-new.png" 
-                alt="Gene teaching a student" 
-                className="w-full h-full object-cover scale-[1.15]"
-                style={{ objectPosition: "35% 58%" }}
-              />
-            </div>
-          </div>
-
-          {/* Middle: Bullets */}
-          <div className="flex-1 flex flex-col justify-center">
-            <ul className="text-[15px] md:text-[16px] text-secondary/80 font-medium leading-snug space-y-3">
-              <li className="flex items-center gap-2.5">
-                <span className="text-primary text-xl leading-none mb-[2px]">•</span>
-                <span>Patient, encouraging instruction</span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <span className="text-primary text-xl leading-none mb-[2px]">•</span>
-                <span>Learn at your own pace</span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <span className="text-primary text-xl leading-none mb-[2px]">•</span>
-                <span>Drive with confidence in <strong className="text-secondary font-bold">Toronto</strong></span>
-              </li>
-            </ul>
-
-            {/* Mobile only: review + call box below bullets */}
-            <div className="flex flex-col gap-4 mt-5 lg:hidden">
-              <a 
-                href="https://www.google.com/search?q=learn+to+drive+with+gene+toronto" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="inline-flex items-center gap-2 px-6 py-2.5 bg-white border border-border/80 rounded-full shadow-sm text-[14px] font-semibold text-secondary hover:text-primary hover:border-primary/40 transition-all group w-fit"
-              >
-                <span>See what our students have to say</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="opacity-70 group-hover:translate-x-0.5 transition-transform"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-              </a>
-              <div className="bg-primary/10 border border-primary/20 px-6 py-4 rounded-xl flex items-center hover:bg-primary/15 transition-colors shadow-sm">
-                <div className="flex gap-3 text-primary border-r border-primary/20 pr-4">
-                  <Phone className="w-6 h-6" />
-                  <MessageSquare className="w-6 h-6" />
-                </div>
-                <div className="flex flex-col items-center text-center justify-center flex-1">
-                  <span className="text-[12px] text-secondary/70 uppercase tracking-wider font-bold mb-0.5">Call or Text</span>
-                  <a href="tel:9059281093" className="font-bold text-secondary text-[22px] tracking-wide leading-none">
-                    905.928.1093
-                  </a>
-                </div>
+          {/* Left side: Photo + Bullets */}
+          <div className="flex flex-col sm:flex-row items-center gap-6 md:gap-8">
+            <div className="relative w-44 h-44 md:w-52 md:h-52 shrink-0 z-10">
+              <div className="absolute -inset-2 bg-gradient-to-br from-primary/30 to-secondary/10 rounded-full blur-sm transform rotate-6 opacity-60"></div>
+              <div className="absolute inset-0 bg-primary rounded-full transform -rotate-3 opacity-20"></div>
+              <div className="relative rounded-full w-full h-full overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.12)] border-[4px] border-primary/20 ring-[4px] ring-white">
+                <img 
+                  src="/src/assets/gene-hero-new.png" 
+                  alt="Gene teaching a student" 
+                  className="w-full h-full object-cover scale-[1.15]"
+                  style={{ objectPosition: "20% 70%" }}
+                />
               </div>
             </div>
+            <div className="text-left flex flex-col gap-4">
+              <ul className="text-[15px] md:text-[16px] text-secondary/80 font-medium leading-snug space-y-3">
+                <li className="flex items-center gap-2.5">
+                  <span className="text-primary text-xl leading-none mb-[2px]">•</span>
+                  <span>Patient, encouraging instruction</span>
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <span className="text-primary text-xl leading-none mb-[2px]">•</span>
+                  <span>Learn at your own pace</span>
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <span className="text-primary text-xl leading-none mb-[2px]">•</span>
+                  <span>Drive with confidence in <strong className="text-secondary font-bold">Toronto</strong></span>
+                </li>
+              </ul>
+            </div>
           </div>
 
-          {/* Right Column: Review link + Call box — desktop only */}
-          <div className="hidden lg:flex flex-col gap-4 w-[280px] shrink-0 justify-center">
-            <a 
-              href="https://www.google.com/search?q=learn+to+drive+with+gene+toronto" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-white border border-border/80 rounded-full shadow-sm text-[14px] font-semibold text-secondary hover:text-primary hover:border-primary/40 transition-all group w-full"
+          {/* Right side: Review card + Contact stacked */}
+          <div className="flex-1 flex flex-col gap-4 lg:max-w-sm ml-auto">
+            <a
+              href="https://www.google.com/search?q=learn+to+drive+with+gene+toronto"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-white border border-border/80 rounded-lg px-4 py-3 shadow-sm hover:border-primary/40 hover:shadow-md transition-all group cursor-pointer"
+              data-testid="card-student-review"
             >
-              <span>See what our students have to say</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="opacity-70 group-hover:translate-x-0.5 transition-transform"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-            </a>
-            <div className="bg-primary/10 border border-primary/20 px-6 py-4 rounded-xl flex items-center hover:bg-primary/15 transition-colors shadow-sm">
-              <div className="flex gap-3 text-primary border-r border-primary/20 pr-4">
-                <Phone className="w-6 h-6" />
-                <MessageSquare className="w-6 h-6" />
+              <div className="flex items-center gap-1 mb-1">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-3 h-3 fill-amber-400 text-amber-400" />
+                ))}
               </div>
-              <div className="flex flex-col items-center text-center justify-center flex-1">
-                <span className="text-[12px] text-secondary/70 uppercase tracking-wider font-bold mb-0.5">Call or Text</span>
-                <a href="tel:9059281093" className="font-bold text-secondary text-[22px] tracking-wide leading-none">
+              <p className="text-[13px] text-secondary/80 leading-snug italic">
+                "Gene made me feel confident enough to power through. I got my G2 and G licenses!"
+              </p>
+              <span className="text-[11px] text-primary font-semibold mt-1.5 flex items-center gap-1 group-hover:underline">
+                Read more reviews
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </span>
+            </a>
+
+            <div className="bg-primary/10 border border-primary/20 px-4 py-3 rounded-lg flex items-center hover:bg-primary/15 transition-colors shadow-sm">
+              <div className="flex gap-2 text-primary border-r border-primary/20 pr-3">
+                <Phone className="w-5 h-5" />
+                <MessageSquare className="w-5 h-5" />
+              </div>
+              <div className="flex flex-col pl-3">
+                <span className="text-[11px] text-secondary/70 uppercase tracking-wider font-bold">Call or Text</span>
+                <a href="tel:9059281093" className="font-bold text-secondary text-[18px] tracking-wide leading-none">
                   905.928.1093
                 </a>
               </div>
