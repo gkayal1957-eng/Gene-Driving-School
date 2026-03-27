@@ -44,83 +44,77 @@ export function Hero() {
     <section className="relative w-full bg-[#f4f6f8] font-sans text-secondary pb-8 pt-10 md:pt-16 overflow-hidden">
       <div className="container mx-auto px-4 md:px-8 max-w-6xl flex-1 flex flex-col gap-8 md:gap-10">
         
-        {/* Top Section: Headline & Author info */}
-        <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12 justify-between w-full">
-          
-          {/* Left Text: Headline */}
-          <div className="flex-1 text-center lg:text-left">
-            <h1 className="text-[38px] md:text-[46px] lg:text-[52px] font-extrabold leading-[1.15] text-secondary tracking-tight">
-              Nervous about driving? <br className="hidden xl:block"/>
-              <span className="text-primary relative inline-block mt-2 md:mt-3">
-                Let's change that together.
-                <svg className="absolute w-full h-3 -bottom-1 left-0 text-primary/20 -z-10" viewBox="0 0 100 20" preserveAspectRatio="none">
-                  <path d="M0,10 Q50,20 100,10" stroke="currentColor" strokeWidth="8" fill="none" strokeLinecap="round"/>
-                </svg>
-              </span>
-            </h1>
-          </div>
-          
-          {/* Right: Photo and Text side by side without a box */}
-          <div className="w-full lg:w-fit flex flex-col gap-5">
-            <div className="flex flex-row items-center justify-center lg:justify-start gap-6 md:gap-8">
-              <div className="relative w-40 h-40 md:w-44 md:h-44 shrink-0 z-10 -mt-4 md:-mt-6">
-                 <div className="absolute -inset-2 bg-gradient-to-br from-primary/30 to-secondary/10 rounded-full blur-sm transform rotate-6 opacity-60"></div>
-                 <div className="absolute inset-0 bg-primary rounded-full transform -rotate-3 opacity-20"></div>
-                 <div className="relative rounded-full w-full h-full overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.12)] border-[4px] border-primary/20 ring-[4px] ring-white">
-                   <img 
-                     src="/src/assets/gene-hero-new.png" 
-                     alt="Gene teaching a student" 
-                     className="w-full h-full object-cover scale-[1.15]"
-                     style={{ objectPosition: "35% 58%" }}
-                   />
-                 </div>
-              </div>
-              <div className="flex-1 text-left max-w-[280px] lg:max-w-none flex flex-col gap-4">
-                <ul className="text-[15px] md:text-[16px] text-secondary/80 font-medium leading-snug space-y-3">
-                  <li className="flex items-center gap-2.5">
-                    <span className="text-primary text-xl leading-none mb-[2px]">•</span>
-                    <span>Patient, encouraging instruction</span>
-                  </li>
-                  <li className="flex items-center gap-2.5">
-                    <span className="text-primary text-xl leading-none mb-[2px]">•</span>
-                    <span>Learn at your own pace</span>
-                  </li>
-                  <li className="flex items-center gap-2.5">
-                    <span className="text-primary text-xl leading-none mb-[2px]">•</span>
-                    <span>Drive with confidence in <strong className="text-secondary font-bold">Toronto</strong></span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-            
-            <div className="pt-2 flex justify-center w-full">
-              <a 
-                href="https://www.google.com/search?q=learn+to+drive+with+gene+toronto" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-white border border-border/80 rounded-full shadow-sm text-[14px] font-semibold text-secondary hover:text-primary hover:border-primary/40 transition-all group"
-              >
-                <span>See what our students have to say</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="opacity-70 group-hover:translate-x-0.5 transition-transform"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-              </a>
-            </div>
+        {/* Headline — full width at top */}
+        <div className="w-full text-center lg:text-left">
+          <h1 className="text-[38px] md:text-[46px] lg:text-[52px] font-extrabold leading-[1.15] text-secondary tracking-tight">
+            Nervous about driving? <br className="hidden xl:block"/>
+            <span className="text-primary relative inline-block mt-2 md:mt-3">
+              Let's change that together.
+              <svg className="absolute w-full h-3 -bottom-1 left-0 text-primary/20 -z-10" viewBox="0 0 100 20" preserveAspectRatio="none">
+                <path d="M0,10 Q50,20 100,10" stroke="currentColor" strokeWidth="8" fill="none" strokeLinecap="round"/>
+              </svg>
+            </span>
+          </h1>
+        </div>
 
-            <div className="pt-4 flex justify-center w-full">
-              <div className="bg-primary/10 border border-primary/20 px-6 py-4 rounded-xl flex items-center hover:bg-primary/15 transition-colors shadow-sm w-full md:w-auto">
-                <div className="flex gap-3 text-primary border-r border-primary/20 pr-4">
-                  <Phone className="w-6 h-6" />
-                  <MessageSquare className="w-6 h-6" />
-                </div>
-                <div className="flex flex-col md:flex-row md:items-center md:gap-3 flex-1 items-center text-center justify-center">
-                  <span className="text-[12px] text-secondary/70 uppercase tracking-wider font-bold mb-0.5">Call or Text</span>
-                  <a href="tel:9059281093" className="font-bold text-secondary text-[22px] tracking-wide leading-none">
-                    905.928.1093
-                  </a>
-                </div>
+        {/* Photo + Info Row */}
+        <div className="flex flex-col lg:flex-row items-center lg:items-start gap-8 lg:gap-12 w-full">
+
+          {/* Left: Photo */}
+          <div className="relative w-44 h-44 md:w-52 md:h-52 shrink-0 z-10">
+            <div className="absolute -inset-2 bg-gradient-to-br from-primary/30 to-secondary/10 rounded-full blur-sm transform rotate-6 opacity-60"></div>
+            <div className="absolute inset-0 bg-primary rounded-full transform -rotate-3 opacity-20"></div>
+            <div className="relative rounded-full w-full h-full overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.12)] border-[4px] border-primary/20 ring-[4px] ring-white">
+              <img 
+                src="/src/assets/gene-hero-new.png" 
+                alt="Gene teaching a student" 
+                className="w-full h-full object-cover scale-[1.15]"
+                style={{ objectPosition: "35% 58%" }}
+              />
+            </div>
+          </div>
+
+          {/* Right: Bullets + Google link + Phone */}
+          <div className="flex-1 flex flex-col gap-5 w-full">
+            <ul className="text-[15px] md:text-[16px] text-secondary/80 font-medium leading-snug space-y-3">
+              <li className="flex items-center gap-2.5">
+                <span className="text-primary text-xl leading-none mb-[2px]">•</span>
+                <span>Patient, encouraging instruction</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <span className="text-primary text-xl leading-none mb-[2px]">•</span>
+                <span>Learn at your own pace</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <span className="text-primary text-xl leading-none mb-[2px]">•</span>
+                <span>Drive with confidence in <strong className="text-secondary font-bold">Toronto</strong></span>
+              </li>
+            </ul>
+
+            <a 
+              href="https://www.google.com/search?q=learn+to+drive+with+gene+toronto" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="inline-flex items-center gap-2 px-6 py-2.5 bg-white border border-border/80 rounded-full shadow-sm text-[14px] font-semibold text-secondary hover:text-primary hover:border-primary/40 transition-all group w-fit"
+            >
+              <span>See what our students have to say</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="opacity-70 group-hover:translate-x-0.5 transition-transform"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </a>
+
+            <div className="bg-primary/10 border border-primary/20 px-6 py-4 rounded-xl flex items-center hover:bg-primary/15 transition-colors shadow-sm w-full md:w-fit">
+              <div className="flex gap-3 text-primary border-r border-primary/20 pr-4">
+                <Phone className="w-6 h-6" />
+                <MessageSquare className="w-6 h-6" />
+              </div>
+              <div className="flex flex-col md:flex-row md:items-center md:gap-3 flex-1 items-center text-center justify-center">
+                <span className="text-[12px] text-secondary/70 uppercase tracking-wider font-bold mb-0.5">Call or Text</span>
+                <a href="tel:9059281093" className="font-bold text-secondary text-[22px] tracking-wide leading-none">
+                  905.928.1093
+                </a>
               </div>
             </div>
           </div>
-          
+
         </div>
 
         {/* Bottom Section: Full Width Horizontal Form */}
